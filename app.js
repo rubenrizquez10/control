@@ -400,10 +400,9 @@ document.addEventListener('DOMContentLoaded', function() {
             productCards.forEach(card => {
                 const badge = card.querySelector('.product-badge');
                 if (badge && badge.textContent === 'Oferta') {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.5s ease';
+                    card.classList.remove('hidden');
                 } else {
-                    card.style.display = 'none';
+                    card.classList.add('hidden');
                 }
             });
         }, 500);
@@ -413,8 +412,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.showAllProducts = function() {
         const productCards = document.querySelectorAll('.product-card');
         productCards.forEach(card => {
-            card.style.display = 'block';
-            card.style.animation = 'fadeIn 0.5s ease';
+            card.classList.remove('hidden');
         });
         showNotification('Mostrando todos los productos');
     };
@@ -437,11 +435,10 @@ document.addEventListener('DOMContentLoaded', function() {
             productCards.forEach(card => {
                 const productCategory = card.querySelector('.product-category');
                 if (productCategory && productCategory.textContent === category) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.5s ease';
+                    card.classList.remove('hidden');
                     found = true;
                 } else {
-                    card.style.display = 'none';
+                    card.classList.add('hidden');
                 }
             });
             

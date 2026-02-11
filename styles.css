@@ -141,6 +141,10 @@
     gap: 2rem;
 }
 
+.product-card.hidden {
+    display: none;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     color: var(--text-dark);
