@@ -1,0 +1,15 @@
+{
+  "name": "shopy-san-marketplace",
+  "version": "1.0.0",
+  "description": "Marketplace de productos Shopy San",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["marketplace", "ecommerce"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
