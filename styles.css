@@ -80,9 +80,20 @@
 
 .product-description {
     color: var(--text-light);
-    margin-bottom: auto;
     line-height: 1.6;
-    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.product-rating i {
+    color: var(--accent-color);
 }
 
 .product-price {
@@ -102,17 +113,6 @@
     font-size: 1rem;
     color: var(--text-light);
     text-decoration: line-through;
-}
-
-.product-rating {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.product-rating i {
-    color: var(--accent-color);
 }
 
 .product-btn {
