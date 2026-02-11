@@ -16,6 +16,18 @@ document.addEventListener('DOMContentLoaded', function() {
     const headerActions = document.querySelector('.header-actions');
     const userNameDisplay = document.getElementById('userNameDisplay');
 
+    // Referencias para registro
+    const registerModal = document.getElementById('registerModal');
+    const closeRegisterModalBtn = document.getElementById('closeRegisterModalBtn');
+    const submitRegisterBtn = document.getElementById('submitRegisterBtn');
+    const showRegisterLink = document.getElementById('showRegisterLink');
+    const showLoginLink = document.getElementById('showLoginLink');
+    const registerNameInput = document.getElementById('registerName');
+    const registerEmailInput = document.getElementById('registerEmail');
+    const registerPasswordInput = document.getElementById('registerPassword');
+    const registerPasswordConfirmInput = document.getElementById('registerPasswordConfirm');
+    const acceptTermsCheckbox = document.getElementById('acceptTerms');
+
     // Actualizar UI según estado de login
     updateLoginUI();
     updateCartUI();
@@ -106,6 +118,89 @@ document.addEventListener('DOMContentLoaded', function() {
     passwordInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             submitLoginBtn.click();
+        }
+    });
+
+    // Event listeners para registro
+    showRegisterLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        loginModal.classList.remove('active');
+        registerModal.classList.add('active');
+    });
+
+    showLoginLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        registerModal.classList.remove('active');
+        loginModal.classList.add('active');
+    });
+
+    closeRegisterModalBtn.addEventListener('click', function() {
+        registerModal.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+
+    registerModal.addEventListener('click', function(e) {
+        if (e.target === registerModal) {
+            registerModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    submitRegisterBtn.addEventListener('click', function() {
+        const name = registerNameInput.value.trim();
+        const email = registerEmailInput.value.trim();
+        const password = registerPasswordInput.value;
+        const passwordConfirm = registerPasswordConfirmInput.value;
+        
+        if (!name || !email || !password || !passwordConfirm) {
+            alert('Por favor complete todos los campos');
+            return;
+        }
+        
+        if (!isValidEmail(email)) {
+            alert('Por favor ingrese un correo electrónico válido');
+            return;
+        }
+        
+        if (password.length < 6) {
+            alert('La contraseña debe tener al menos 6 caracteres');
+            return;
+        }
+        
+        if (password !== passwordConfirm) {
+            alert('Las contraseñas no coinciden');
+            return;
+        }
+        
+        if (!acceptTermsCheckbox.checked) {
+            alert('Debes aceptar los términos y condiciones');
+            return;
+        }
+        
+        // Simular registro exitoso
+        isLoggedIn = true;
+        userName = name;
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userName', userName);
+        localStorage.setItem('userEmail', email);
+        
+        registerModal.classList.remove('active');
+        document.body.style.overflow = '';
+        
+        // Limpiar formulario
+        registerNameInput.value = '';
+        registerEmailInput.value = '';
+        registerPasswordInput.value = '';
+        registerPasswordConfirmInput.value = '';
+        acceptTermsCheckbox.checked = false;
+        
+        updateLoginUI();
+        alert(`¡Bienvenido ${userName}! Tu cuenta ha sido creada exitosamente.`);
+    });
+
+    registerPasswordConfirmInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            submitRegisterBtn.click();
         }
     });
 
