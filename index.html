@@ -20,6 +20,7 @@
                 </div>
                 <nav class="nav">
                     <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#vision-mision" class="nav-link">Nosotros</a>
                     <a href="#tiendas" class="nav-link">Productos</a>
                     <a href="#contacto" class="nav-link">Contacto</a>
                 </nav>
@@ -46,15 +47,121 @@
         <section class="hero" id="inicio">
             <div class="container">
                 <div class="hero-content">
-            <h2>Descubre los Mejores Productos en Shopy San</h2>
-                    <p>Miles de productos de calidad al mejor precio. Compra seguro y recibe en tu casa con envío rápido.</p>
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i> Plataforma #1 en San Juan de los Morros
+                    </div>
+                    <h2>Tu Marketplace Local de Confianza</h2>
+                    <p>Conectamos compradores y vendedores en San Juan de los Morros. Descubre productos únicos, apoya negocios locales y disfruta de una experiencia de compra segura y conveniente.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Productos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1,200+</div>
+                            <div class="stat-label">Clientes Felices</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Satisfacción</div>
+                        </div>
+                    </div>
                     <div class="hero-actions">
-                        <button class="btn-primary btn-large">
-                            <i class="fas fa-shopping-bag"></i> Ver Productos
+                        <button class="btn-primary btn-large" onclick="document.getElementById('tiendas').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-shopping-bag"></i> Explorar Productos
                         </button>
-                        <button class="btn-secondary btn-large" onclick="scrollToOffers()">
-                            <i class="fas fa-tags"></i> Ofertas del Día
+                        <button class="btn-secondary btn-large" onclick="checkLoginAndSell()">
+                            <i class="fas fa-store"></i> Vender Ahora
                         </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vision-mision" id="vision-mision">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Conoce Shopy San</h2>
+                    <p class="section-subtitle">Impulsando el comercio local con tecnología y pasión</p>
+                </div>
+                
+                <div class="vm-grid">
+                    <div class="vm-card vision-card">
+                        <div class="vm-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Nuestra Visión</h3>
+                        <p>Ser la plataforma líder de comercio electrónico en San Juan de los Morros, transformando la manera en que las personas compran y venden, creando un ecosistema digital que impulse el crecimiento económico local y conecte a toda la comunidad.</p>
+                        <div class="vm-features">
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Innovación constante</span>
+                            </div>
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Crecimiento sostenible</span>
+                            </div>
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Impacto comunitario</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vm-card mision-card">
+                        <div class="vm-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Nuestra Misión</h3>
+                        <p>Facilitar el comercio local proporcionando una plataforma segura, accesible y eficiente que conecte vendedores y compradores. Nos comprometemos a ofrecer la mejor experiencia de compra online, apoyando a emprendedores locales y fortaleciendo la economía de nuestra región.</p>
+                        <div class="vm-features">
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Seguridad garantizada</span>
+                            </div>
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Apoyo a emprendedores</span>
+                            </div>
+                            <div class="vm-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Servicio excepcional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="values-section">
+                    <h3 class="values-title">Nuestros Valores</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Confianza</h4>
+                            <p>Construimos relaciones basadas en transparencia y honestidad</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4>Compromiso</h4>
+                            <p>Dedicados al éxito de nuestra comunidad</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Innovación</h4>
+                            <p>Mejoramos continuamente para servir mejor</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Comunidad</h4>
+                            <p>Fortalecemos los lazos locales</p>
+                        </div>
                     </div>
                 </div>
             </div>
